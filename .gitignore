@@ -1,0 +1,18 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 向量库（运行时生成，可重新 ingest 构建）
+kb_store/
+
+# 测试图片（体积大，不入库）
+test/
+test2/
+
+# 本地大模型文件（GGUF / ONNX）
+models/
+
+# 临时文件
+checks.json
+*.json.bak

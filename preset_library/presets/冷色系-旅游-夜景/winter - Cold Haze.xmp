@@ -1,0 +1,139 @@
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 5.6-c011 79.156380, 2014/05/21-23:38:37        ">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about=""
+    xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
+   crs:Version="9.1.1"
+   crs:ProcessVersion="6.7"
+   crs:WhiteBalance="Custom"
+   crs:AutoWhiteVersion="134348800"
+   crs:Temperature="6150"
+   crs:Tint="+16"
+   crs:Saturation="-10"
+   crs:Sharpness="47"
+   crs:LuminanceSmoothing="0"
+   crs:ColorNoiseReduction="25"
+   crs:VignetteAmount="0"
+   crs:ShadowTint="-2"
+   crs:RedHue="+45"
+   crs:RedSaturation="+40"
+   crs:GreenHue="+65"
+   crs:GreenSaturation="-10"
+   crs:BlueHue="-10"
+   crs:BlueSaturation="-12"
+   crs:Vibrance="0"
+   crs:HueAdjustmentRed="+10"
+   crs:HueAdjustmentOrange="+4"
+   crs:HueAdjustmentYellow="+10"
+   crs:HueAdjustmentGreen="+15"
+   crs:HueAdjustmentAqua="+10"
+   crs:HueAdjustmentBlue="0"
+   crs:HueAdjustmentPurple="+20"
+   crs:HueAdjustmentMagenta="+20"
+   crs:SaturationAdjustmentRed="-20"
+   crs:SaturationAdjustmentOrange="-25"
+   crs:SaturationAdjustmentYellow="-15"
+   crs:SaturationAdjustmentGreen="-45"
+   crs:SaturationAdjustmentAqua="0"
+   crs:SaturationAdjustmentBlue="-17"
+   crs:SaturationAdjustmentPurple="-35"
+   crs:SaturationAdjustmentMagenta="-35"
+   crs:LuminanceAdjustmentRed="-10"
+   crs:LuminanceAdjustmentOrange="0"
+   crs:LuminanceAdjustmentYellow="+10"
+   crs:LuminanceAdjustmentGreen="0"
+   crs:LuminanceAdjustmentAqua="+10"
+   crs:LuminanceAdjustmentBlue="-15"
+   crs:LuminanceAdjustmentPurple="+20"
+   crs:LuminanceAdjustmentMagenta="+15"
+   crs:SplitToningShadowHue="0"
+   crs:SplitToningShadowSaturation="0"
+   crs:SplitToningHighlightHue="221"
+   crs:SplitToningHighlightSaturation="0"
+   crs:SplitToningBalance="0"
+   crs:ParametricShadows="0"
+   crs:ParametricDarks="0"
+   crs:ParametricLights="0"
+   crs:ParametricHighlights="0"
+   crs:ParametricShadowSplit="20"
+   crs:ParametricMidtoneSplit="48"
+   crs:ParametricHighlightSplit="75"
+   crs:SharpenRadius="+1.0"
+   crs:SharpenDetail="25"
+   crs:SharpenEdgeMasking="0"
+   crs:PostCropVignetteAmount="0"
+   crs:GrainAmount="0"
+   crs:ColorNoiseReductionDetail="50"
+   crs:ColorNoiseReductionSmoothness="50"
+   crs:LensProfileEnable="0"
+   crs:LensManualDistortionAmount="0"
+   crs:PerspectiveVertical="0"
+   crs:PerspectiveHorizontal="0"
+   crs:PerspectiveRotate="0.0"
+   crs:PerspectiveScale="100"
+   crs:PerspectiveAspect="0"
+   crs:PerspectiveUpright="0"
+   crs:AutoLateralCA="0"
+   crs:Exposure2012="+0.78"
+   crs:Contrast2012="0"
+   crs:Highlights2012="-60"
+   crs:Shadows2012="+43"
+   crs:Whites2012="-35"
+   crs:Blacks2012="+26"
+   crs:Clarity2012="0"
+   crs:DefringePurpleAmount="0"
+   crs:DefringePurpleHueLo="30"
+   crs:DefringePurpleHueHi="70"
+   crs:DefringeGreenAmount="0"
+   crs:DefringeGreenHueLo="40"
+   crs:DefringeGreenHueHi="60"
+   crs:Dehaze="0"
+   crs:ToneMapStrength="0"
+   crs:ConvertToGrayscale="False"
+   crs:ToneCurveName2012="Custom"
+   crs:CameraProfile="Adobe Standard"
+   crs:CameraProfileDigest="87FB0EDC503E332309FB5DE5C5C65125"
+   crs:LensProfileSetup="LensDefaults"
+   crs:HasSettings="True"
+   crs:PresetName="WSTP - Cold Haze">
+   <crs:ToneCurvePV2012>
+    <rdf:Seq>
+     <rdf:li>0, 39</rdf:li>
+     <rdf:li>37, 44</rdf:li>
+     <rdf:li>77, 72</rdf:li>
+     <rdf:li>133, 133</rdf:li>
+     <rdf:li>189, 195</rdf:li>
+     <rdf:li>255, 245</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012>
+   <crs:ToneCurvePV2012Red>
+    <rdf:Seq>
+     <rdf:li>0, 0</rdf:li>
+     <rdf:li>45, 17</rdf:li>
+     <rdf:li>86, 57</rdf:li>
+     <rdf:li>124, 125</rdf:li>
+     <rdf:li>177, 201</rdf:li>
+     <rdf:li>255, 255</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012Red>
+   <crs:ToneCurvePV2012Green>
+    <rdf:Seq>
+     <rdf:li>0, 0</rdf:li>
+     <rdf:li>44, 19</rdf:li>
+     <rdf:li>91, 67</rdf:li>
+     <rdf:li>120, 122</rdf:li>
+     <rdf:li>174, 204</rdf:li>
+     <rdf:li>255, 255</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012Green>
+   <crs:ToneCurvePV2012Blue>
+    <rdf:Seq>
+     <rdf:li>0, 0</rdf:li>
+     <rdf:li>67, 68</rdf:li>
+     <rdf:li>121, 122</rdf:li>
+     <rdf:li>168, 200</rdf:li>
+     <rdf:li>255, 255</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012Blue>
+  </rdf:Description>
+ </rdf:RDF>
+</x:xmpmeta>

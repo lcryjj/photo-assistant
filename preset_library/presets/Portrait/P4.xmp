@@ -1,0 +1,134 @@
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 5.6-c140 79.160451, 2017/05/06-01:08:21        ">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about=""
+    xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
+   crs:PresetType="Normal"
+   crs:Cluster=""
+   crs:UUID="C16AFABCA6D645D086A6CB00348CB3A8"
+   crs:SupportsAmount="False"
+   crs:SupportsColor="True"
+   crs:SupportsMonochrome="True"
+   crs:SupportsHighDynamicRange="True"
+   crs:SupportsNormalDynamicRange="True"
+   crs:SupportsSceneReferred="True"
+   crs:SupportsOutputReferred="True"
+   crs:CameraModelRestriction=""
+   crs:Copyright=""
+   crs:ContactInfo=""
+   crs:Version="11.4.1"
+   crs:ProcessVersion="11.0"
+   crs:Saturation="+5"
+   crs:Sharpness="75"
+   crs:ShadowTint="0"
+   crs:RedHue="+100"
+   crs:RedSaturation="+53"
+   crs:GreenHue="-90"
+   crs:GreenSaturation="-17"
+   crs:BlueHue="-100"
+   crs:BlueSaturation="+12"
+   crs:Vibrance="+20"
+   crs:HueAdjustmentRed="-100"
+   crs:HueAdjustmentOrange="0"
+   crs:HueAdjustmentYellow="0"
+   crs:HueAdjustmentGreen="+100"
+   crs:HueAdjustmentAqua="-2"
+   crs:HueAdjustmentBlue="0"
+   crs:HueAdjustmentPurple="-88"
+   crs:HueAdjustmentMagenta="-44"
+   crs:SaturationAdjustmentRed="+75"
+   crs:SaturationAdjustmentOrange="-54"
+   crs:SaturationAdjustmentYellow="-49"
+   crs:SaturationAdjustmentGreen="-67"
+   crs:SaturationAdjustmentAqua="-23"
+   crs:SaturationAdjustmentBlue="-45"
+   crs:SaturationAdjustmentPurple="-28"
+   crs:SaturationAdjustmentMagenta="-32"
+   crs:LuminanceAdjustmentRed="-25"
+   crs:LuminanceAdjustmentOrange="+11"
+   crs:LuminanceAdjustmentYellow="+7"
+   crs:LuminanceAdjustmentGreen="0"
+   crs:LuminanceAdjustmentAqua="-15"
+   crs:LuminanceAdjustmentBlue="-15"
+   crs:LuminanceAdjustmentPurple="-44"
+   crs:LuminanceAdjustmentMagenta="-39"
+   crs:SplitToningShadowHue="216"
+   crs:SplitToningShadowSaturation="10"
+   crs:SplitToningHighlightHue="236"
+   crs:SplitToningHighlightSaturation="3"
+   crs:SplitToningBalance="+35"
+   crs:ParametricShadows="0"
+   crs:ParametricDarks="0"
+   crs:ParametricLights="0"
+   crs:ParametricHighlights="0"
+   crs:ParametricShadowSplit="25"
+   crs:ParametricMidtoneSplit="50"
+   crs:ParametricHighlightSplit="75"
+   crs:SharpenRadius="+1.0"
+   crs:SharpenDetail="25"
+   crs:SharpenEdgeMasking="75"
+   crs:PostCropVignetteAmount="-5"
+   crs:PostCropVignetteMidpoint="0"
+   crs:PostCropVignetteFeather="100"
+   crs:PostCropVignetteRoundness="+100"
+   crs:PostCropVignetteStyle="1"
+   crs:PostCropVignetteHighlightContrast="0"
+   crs:Clarity2012="-30"
+   crs:Texture="+7"
+   crs:OverrideLookVignette="True"
+   crs:ToneCurveName2012="Custom"
+   crs:HasSettings="True">
+   <crs:Name>
+    <rdf:Alt>
+     <rdf:li xml:lang="x-default">P4</rdf:li>
+    </rdf:Alt>
+   </crs:Name>
+   <crs:ShortName>
+    <rdf:Alt>
+     <rdf:li xml:lang="x-default"/>
+    </rdf:Alt>
+   </crs:ShortName>
+   <crs:SortName>
+    <rdf:Alt>
+     <rdf:li xml:lang="x-default"/>
+    </rdf:Alt>
+   </crs:SortName>
+   <crs:Group>
+    <rdf:Alt>
+     <rdf:li xml:lang="x-default">Pat Kay Presets - Portrait</rdf:li>
+    </rdf:Alt>
+   </crs:Group>
+   <crs:Description>
+    <rdf:Alt>
+     <rdf:li xml:lang="x-default"/>
+    </rdf:Alt>
+   </crs:Description>
+   <crs:ToneCurvePV2012>
+    <rdf:Seq>
+     <rdf:li>0, 32</rdf:li>
+     <rdf:li>62, 65</rdf:li>
+     <rdf:li>129, 131</rdf:li>
+     <rdf:li>192, 201</rdf:li>
+     <rdf:li>255, 243</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012>
+   <crs:ToneCurvePV2012Red>
+    <rdf:Seq>
+     <rdf:li>0, 0</rdf:li>
+     <rdf:li>255, 255</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012Red>
+   <crs:ToneCurvePV2012Green>
+    <rdf:Seq>
+     <rdf:li>0, 0</rdf:li>
+     <rdf:li>255, 255</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012Green>
+   <crs:ToneCurvePV2012Blue>
+    <rdf:Seq>
+     <rdf:li>0, 0</rdf:li>
+     <rdf:li>255, 255</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012Blue>
+  </rdf:Description>
+ </rdf:RDF>
+</x:xmpmeta>

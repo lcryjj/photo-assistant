@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.0",
+  "agent_id": "exposure_control",
+  "agency_id": "photography_assistant",
+  "name": "曝光辅助助手",
+  "description": "读取尼康 Z30 现场 JPEG，结合画面与像素直方图给出下一张曝光设置。",
+  "capabilities": ["Z30 现场曝光分析", "下一张曝光设置"],
+  "version": "1.0.0",
+  "executor": "runtime_binding.ExposureBinding",
+  "execution_root": "photography",
+  "actions": [{
+    "action": "run",
+    "description": "分析任务文字中给出的现场照片；缺照片时追问路径。只提供重拍建议，不修改文件。",
+    "parameters": {
+      "task": {"type": "string", "required": true, "minLength": 1, "maxLength": 4000},
+      "context": {"type": "object", "required": false, "additionalProperties": false,
+        "properties": {"upstream": {"type": "object", "required": false,
+          "additionalProperties": {"type": "object", "additionalProperties": true}}}}
+    },
+    "parameter_rules": {"additionalProperties": false},
+    "output": {
+      "status": {"type": "string", "required": true, "enum": ["success"]},
+      "answer": {"type": "string", "required": true},
+      "data": {"type": "object", "required": true, "additionalProperties": false,
+        "properties": {
+          "exposure_assessment": {"type": "string", "required": true,
+            "description": "业务条件：有效 Z30 现场照分析成功时返回曝光判断与重拍参数。"},
+          "photo_path": {"type": "string", "required": true,
+            "description": "业务条件：有效 Z30 现场照分析成功时返回已核对的照片路径。"}
+        }}
+    },
+    "output_rules": {"additionalProperties": false},
+    "output_nullable": false
+  }]
+}

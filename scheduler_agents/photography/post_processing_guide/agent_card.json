@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.0",
+  "agent_id": "post_processing_guide",
+  "agency_id": "photography_assistant",
+  "name": "后期处理",
+  "description": "根据已拍照片和上游拍摄方案、曝光判断提出后期调整建议。",
+  "capabilities": ["成片评价", "后期调整建议"],
+  "version": "1.0.0",
+  "executor": "runtime_binding.PostProcessingBinding",
+  "execution_root": "photography",
+  "actions": [{
+    "action": "run",
+    "description": "结合成片和直接依赖的上游结果给出后期建议；缺照片时追问路径。此动作不写照片。",
+    "parameters": {
+      "task": {"type": "string", "required": true, "minLength": 1, "maxLength": 4000},
+      "context": {"type": "object", "required": false, "additionalProperties": false,
+        "properties": {"upstream": {"type": "object", "required": false,
+          "additionalProperties": {"type": "object", "additionalProperties": true}}}}
+    },
+    "parameter_rules": {"additionalProperties": false},
+    "output": {
+      "status": {"type": "string", "required": true, "enum": ["success"]},
+      "answer": {"type": "string", "required": true},
+      "data": {"type": "object", "required": true, "additionalProperties": false,
+        "properties": {"post_processing": {"type": "string", "required": true,
+          "description": "业务条件：已读取照片并成功生成建议时返回后期建议。"}}}
+    },
+    "output_rules": {"additionalProperties": false},
+    "output_nullable": false
+  }]
+}

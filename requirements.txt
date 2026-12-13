@@ -1,0 +1,6 @@
+openai>=1.40
+chromadb>=0.5
+tokenizers>=0.19
+onnxruntime>=1.18
+numpy>=1.26
+Pillow>=10.0

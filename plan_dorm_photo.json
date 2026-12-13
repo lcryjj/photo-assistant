@@ -1,0 +1,42 @@
+{
+  "steps": [
+    {
+      "step_id": "s1",
+      "agent_id": "shooting_plan_design",
+      "parameters": {
+        "task": "用户想拍一张宿舍照片。结合宿舍空间的拍摄目标，给出简短的取景、构图和拍摄流程建议。"
+      },
+      "depends_on": []
+    },
+    {
+      "step_id": "s2",
+      "agent_id": "exposure_control",
+      "parameters": {
+        "task": "分析 Z30 现场试拍照片 G:\\photo\\photography-assistant\\test2\\DSC_9249.JPG 的主体和高光曝光，读取 EXIF 与区域直方图，给出下一张可执行的曝光设置。不要修改照片。"
+      },
+      "depends_on": []
+    },
+    {
+      "step_id": "s3",
+      "agent_id": "post_processing_guide",
+      "parameters": {
+        "task": "结合拍摄方案与曝光判断，评价 G:\\photo\\photography-assistant\\test2\\DSC_9249.JPG 有哪些后期调整空间。只提出建议，不生成修图文件。",
+        "context": {
+          "upstream": {
+            "s1": {
+              "shooting_plan": {
+                "$ref": "s1.output.data.shooting_plan"
+              }
+            },
+            "s2": {
+              "exposure_assessment": {
+                "$ref": "s2.output.data.exposure_assessment"
+              }
+            }
+          }
+        }
+      },
+      "depends_on": ["s1", "s2"]
+    }
+  ]
+}

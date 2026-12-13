@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.0",
+  "agent_id": "shooting_plan_design",
+  "agency_id": "photography_assistant",
+  "name": "拍摄策划",
+  "description": "根据拍摄目标给出简洁的场景、构图与执行方案。",
+  "capabilities": ["拍摄方案", "构图建议"],
+  "version": "1.0.0",
+  "executor": "runtime_binding.ShootingPlanBinding",
+  "execution_root": "photography",
+  "actions": [{
+    "action": "run",
+    "description": "针对用户拍摄目标生成拍摄方案；无需照片即可先给初版。",
+    "parameters": {
+      "task": {"type": "string", "required": true, "minLength": 1, "maxLength": 4000},
+      "context": {"type": "object", "required": false, "additionalProperties": false,
+        "properties": {"upstream": {"type": "object", "required": false,
+          "additionalProperties": {"type": "object", "additionalProperties": true}}}}
+    },
+    "parameter_rules": {"additionalProperties": false},
+    "output": {
+      "status": {"type": "string", "required": true, "enum": ["success"]},
+      "answer": {"type": "string", "required": true},
+      "data": {"type": "object", "required": true, "additionalProperties": false,
+        "properties": {"shooting_plan": {"type": "string", "required": true,
+          "description": "业务条件：run 成功时始终返回拍摄方案正文，供下游引用。"}}}
+    },
+    "output_rules": {"additionalProperties": false},
+    "output_nullable": false
+  }]
+}
