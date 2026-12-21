@@ -16,3 +16,10 @@ models/
 # 临时文件
 checks.json
 *.json.bak
+
+# 本地凭据和运行状态
+.env
+.env.*
+!.env.example
+.venv/
+runtime/

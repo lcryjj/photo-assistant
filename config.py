@@ -25,12 +25,18 @@ if PROVIDER == "ollama":
 else:
     API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
     BASE_URL = "https://api.deepseek.com"
-    CHAT_MODEL = "deepseek-chat"        # 路由 + 一般问答
-    REASON_MODEL = "deepseek-reasoner"  # 复杂方案策划（可选）
+    CHAT_MODEL = "deepseek-flash"       # 路由 + 一般问答
+    REASON_MODEL = "deepseek-flash"     # 复杂方案策划（可选）
     ROUTE_MODE = "function_calling"
 
 # ---- Embedding 与向量库 ----
-EMBED_MODEL_NAME = "BAAI/bge-small-zh-v1.5"  # 本地开源中文向量模型
-KB_PATH = os.path.join(ROOT_DIR, "kb_store")  # 与启动目录无关
+EMBED_MODEL_NAME = "BAAI/bge-small-zh-v1.5"
+EMBED_MODEL_REVISION = "7999e1d3359715c523056ef9478215996d62a620"
+EMBED_MODEL_DIR = os.path.join(ROOT_DIR, "models", "bge-small-zh-v1.5")
+EMBED_QUERY_PREFIX = "为这个句子生成表示以用于检索相关文章："
+EMBED_MAX_LENGTH = 512
+EMBED_BATCH_SIZE = 16
+# 新索引与旧 ONNX 索引隔离，避免同维度但不同模型的向量混用。
+KB_PATH = os.path.join(ROOT_DIR, "kb_store", "bge-small-zh-v1.5-v1")
 TOP_K = 4                                      # 每次检索返回的知识块数
 MAX_DISTANCE = 1.1  # 归一化向量的 L2 平方距离；超过此值视为资料不相关

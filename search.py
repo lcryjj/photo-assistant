@@ -9,7 +9,7 @@ import re
 
 from kb import get_collection
 from config import MAX_DISTANCE
-from light_embed import encode
+from light_embed import encode_queries
 
 AGENTS = {
     "exposure_control": "曝光控制",
@@ -50,7 +50,7 @@ def clean_markdown(text: str) -> str:
 
 def search(question: str, top_k: int = 5):
     """跨 3 个知识库检索，返回按相似度排序的结果列表。"""
-    q_embed = encode([question]).tolist()
+    q_embed = encode_queries([question]).tolist()
     hits = []
     for agent_id in AGENTS:
         col = get_collection(agent_id)

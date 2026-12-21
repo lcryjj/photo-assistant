@@ -291,8 +291,8 @@ def reply(user_input: str, state: WorkflowState,
     # 自然语言先确定对话动作，再进入专家/编辑流程；显式命令不依赖模型路由。
     try:
         intent = interpret_turn(text, state)
-    except IntentError:
-        return "这轮意图暂时没能确认，请重试。发图也可直接输入 `/scene \"照片完整路径\"`。", state
+    except IntentError as exc:
+        return f"{exc} 请重试。", state
     if intent.goal_change == "replace":
         state = WorkflowState(goal=intent.goal, brief=[text], plan_ready=False)
     elif intent.goal_change == "refine":

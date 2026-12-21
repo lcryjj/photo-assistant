@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 import json
 
+from openai import APIStatusError
+
 from agents import client
 from config import CHAT_MODEL
 
@@ -89,6 +91,15 @@ def interpret_turn(text: str, state) -> TurnIntent:
         return parse_intent(response.choices[0].message.content or "")
     except IntentError:
         raise
+    except APIStatusError as exc:
+        messages = {
+            401: "API 认证失败（401），请检查 DEEPSEEK_API_KEY，更新后退出并重新启动助手。",
+            402: "API 余额不足（402），请检查开放平台的 API 余额。",
+            404: "API 模型或接口不存在（404），请检查模型名称和接口地址。",
+            429: "API 请求受限（429），请稍后重试并检查账号配额。",
+        }
+        raise IntentError(messages.get(exc.status_code,
+                          f"API 请求失败（HTTP {exc.status_code}），请稍后重试。")) from exc
     except Exception as exc:
         # 不将供应商响应或连接配置暴露在终端回复中。
-        raise IntentError("意图服务暂时不可用") from exc
+        raise IntentError("意图服务暂时不可用，请检查网络后重试。") from exc

@@ -4,6 +4,9 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import httpx
+from openai import AuthenticationError
+
 from conversation import reply
 from dialogue_intent import IntentError, TurnIntent, interpret_turn, parse_intent
 from photo_workflow import WorkflowState
@@ -38,8 +41,27 @@ class IntentContractTests(unittest.TestCase):
         self.assertEqual(context["goal"], "宿舍")
         self.assertEqual(context["current_user_message"], "先不发了")
 
+    def test_authentication_error_is_actionable_and_hides_provider_body(self):
+        response = httpx.Response(401, request=httpx.Request("POST", "https://example.com"))
+        failure = AuthenticationError("sensitive-provider-detail", response=response,
+                                      body={"error": "sensitive-provider-detail"})
+        with patch("dialogue_intent.client") as client:
+            client.with_options.return_value.chat.completions.create.side_effect = failure
+            with self.assertRaisesRegex(IntentError, "401.*DEEPSEEK_API_KEY") as caught:
+                interpret_turn("晚上好", WorkflowState())
+        self.assertNotIn("sensitive-provider-detail", str(caught.exception))
+
 
 class IntentFlowTests(OfflineDialogueTestCase):
+    def test_api_failure_is_not_reported_as_photo_upload_problem(self):
+        self.intent.side_effect = IntentError("API 认证失败（401），请检查 DEEPSEEK_API_KEY。")
+        state = WorkflowState()
+        answer, result = reply("晚上好", state)
+        self.assertIn("401", answer)
+        self.assertIn("DEEPSEEK_API_KEY", answer)
+        self.assertNotIn("/scene", answer)
+        self.assertIs(result, state)
+
     def test_unspecified_switch_asks_target_not_upload(self):
         self.intent.return_value = TurnIntent("switch_goal")
         state = WorkflowState(goal="查看宿舍", pending_photo=True)

@@ -1,0 +1,7 @@
+# 仅首次下载/导出 BGE 需要；日常检索只依赖 requirements.txt。
+-r requirements.txt
+torch>=2.2
+transformers>=4.40,<6
+huggingface_hub>=0.23,<3
+safetensors>=0.4
+onnx>=1.16

@@ -1,69 +1,64 @@
-"""轻量 embedding 模块。
+"""官方 BGE 中文本地编码：CLS 池化、L2 归一化，检索时加查询前缀。"""
+from pathlib import Path
+import threading
 
-用 ONNX Runtime 加载 bge 模型，配合 tokenizers 做分词，
-替代 sentence_transformers + torch，大幅缩短启动时间。
-
-bge 模型流程：BERT 前向 → 取 [CLS] token 向量 → L2 归一化。
-"""
-import os
 import numpy as np
 
-MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models")
-ONNX_PATH = os.path.join(MODEL_DIR, "model_optimized.onnx")
-TOKENIZER_PATH = os.path.join(MODEL_DIR, "tokenizer.json")
+from config import (EMBED_BATCH_SIZE, EMBED_MAX_LENGTH, EMBED_MODEL_DIR,
+                    EMBED_MODEL_NAME, EMBED_QUERY_PREFIX)
 
 _session = None
 _tokenizer = None
+_load_lock = threading.Lock()
 
 
 def _load():
-    """惰性加载 ONNX 会话和 tokenizer（只加载一次）。"""
+    """只在首次使用时加载，运行时不联网下载模型。"""
     global _session, _tokenizer
-    if _session is None:
-        import onnxruntime as ort
-        from tokenizers import Tokenizer
+    with _load_lock:
+        if _session is None:
+            directory = Path(EMBED_MODEL_DIR)
+            if not (directory / "model.onnx").is_file():
+                raise FileNotFoundError(
+                    f"缺少 BGE 模型：{directory}。请先运行 python setup_bge.py，"
+                    "然后运行 python ingest.py 建立新索引。")
+            import onnxruntime as ort
+            from tokenizers import Tokenizer
 
-        print("正在加载向量模型，请稍候（约几秒）...", flush=True)
-        _session = ort.InferenceSession(
-            ONNX_PATH, providers=["CPUExecutionProvider"]
-        )
-        _tokenizer = Tokenizer.from_file(TOKENIZER_PATH)
-        print("模型加载完成。", flush=True)
+            print(f"正在加载向量模型 {EMBED_MODEL_NAME}...", flush=True)
+            tokenizer = Tokenizer.from_file(str(directory / "tokenizer.json"))
+            tokenizer.enable_truncation(max_length=EMBED_MAX_LENGTH)
+            tokenizer.enable_padding(pad_id=0, pad_token="[PAD]")
+            session = ort.InferenceSession(str(directory / "model.onnx"),
+                                           providers=["CPUExecutionProvider"])
+            _tokenizer, _session = tokenizer, session
+            print("BGE 模型加载完成。", flush=True)
     return _session, _tokenizer
 
 
 def encode(texts):
-    """把文本列表编码成归一化向量（numpy 数组 shape=[N, 512]）。"""
+    """编码文档/普通文本，返回 [N, 512] float32 单位向量。"""
+    texts = list(texts)
+    if not texts:
+        return np.empty((0, 512), dtype=np.float32)
+    if not all(isinstance(text, str) for text in texts):
+        raise TypeError("BGE 输入必须是字符串列表")
     session, tokenizer = _load()
+    batches = []
+    for start in range(0, len(texts), EMBED_BATCH_SIZE):
+        encoded = tokenizer.encode_batch(texts[start:start + EMBED_BATCH_SIZE])
+        feed = {"input_ids": np.asarray([item.ids for item in encoded], dtype=np.int64),
+                "attention_mask": np.asarray([item.attention_mask for item in encoded], dtype=np.int64),
+                "token_type_ids": np.asarray([item.type_ids for item in encoded], dtype=np.int64)}
+        vectors = np.asarray(session.run(None, feed)[0], dtype=np.float32)[:, 0, :]
+        vectors /= np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-12)
+        batches.append(vectors)
+    return np.concatenate(batches, axis=0)
 
-    encodings = tokenizer.encode_batch(list(texts))
-    max_len = min(max(len(e.ids) for e in encodings), 512)
 
-    input_ids = np.zeros((len(encodings), max_len), dtype=np.int64)
-    attention_mask = np.zeros((len(encodings), max_len), dtype=np.int64)
-    token_type_ids = np.zeros((len(encodings), max_len), dtype=np.int64)
-
-    for i, e in enumerate(encodings):
-        n = min(len(e.ids), max_len)
-        input_ids[i, :n] = e.ids[:n]
-        attention_mask[i, :n] = e.attention_mask[:n]
-        token_type_ids[i, :n] = e.type_ids[:n]
-
-    # 根据 ONNX 模型的输入名动态喂数据
-    feed = {}
-    for inp in session.get_inputs():
-        name = inp.name.lower()
-        if "attention" in name:
-            feed[inp.name] = attention_mask
-        elif "token_type" in name or "segment" in name:
-            feed[inp.name] = token_type_ids
-        else:
-            feed[inp.name] = input_ids
-
-    outputs = session.run(None, feed)
-    # 取第一个输出，CLS token（第 0 个位置）向量
-    cls = np.asarray(outputs[0], dtype=np.float32)[:, 0, :]
-    # L2 归一化
-    norms = np.linalg.norm(cls, axis=1, keepdims=True)
-    cls = cls / np.maximum(norms, 1e-12)
-    return cls
+def encode_queries(texts):
+    """短问题检索加官方中文指令；知识库段落不加。"""
+    texts = list(texts)
+    if not all(isinstance(text, str) for text in texts):
+        raise TypeError("BGE 查询必须是字符串列表")
+    return encode([EMBED_QUERY_PREFIX + text for text in texts])

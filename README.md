@@ -1,5 +1,7 @@
 # 摄影创作助手
 
+当前版本：**v1.0**。以 Git 标签 `v1.0` 保存本次版本基线，后续修改通过新提交和版本标签记录。
+
 一个按阶段推进的摄影助手，包含 **3 个专业子 Agent**：拍摄策划、曝光辅助助手（尼康 Z30）、后期处理，以及独立的图像输入、直方图、基础修图和 XMP 预设库模块。
 
 想了解各功能在代码中**如何实现**，请看 [各助手功能实现原理.md](各助手功能实现原理.md)。其中详细说明了曝光助手如何从主体区域和直方图生成单调明暗曲线、把曲线应用到 JPEG 像素，以及如何核验修后亮度；也分别说明策划、后期和预设库的实现方式与边界。
@@ -88,6 +90,20 @@ photography-assistant/
 ```
 
 ## 使用方式
+
+### 准备 BGE 中文向量模型（首次）
+
+知识库检索使用官方 `BAAI/bge-small-zh-v1.5`，在本地 CPU 上编码为 512 维单位向量。首次下载模型并重建索引：
+
+```powershell
+python -m pip install -r requirements-bge-setup.txt
+python setup_bge.py
+python ingest.py
+```
+
+`setup_bge.py` 下载固定版本的官方权重到 `models/bge-small-zh-v1.5/`，导出 ONNX 并检查其与原权重输出一致。导出所需的 PyTorch/Transformers 只在准备模型时使用，建议在独立 Python 环境安装 `requirements-bge-setup.txt`；日常运行只需 `requirements.txt`。后续编码仅读取本地 ONNX，不需要聊天 API。查询使用官方中文检索前缀，知识段落不加前缀。新版 Chroma 索引位于 `kb_store/bge-small-zh-v1.5-v1/`，保留旧索引，避免与旧模型的同维向量混用。新增或修改知识文档后重新运行 `python ingest.py`。
+
+可运行 `python -m unittest tests.test_bge_embedding -v` 验证真实模型编码及摄影语义检索。模型只在检索或入库时加载；普通聊天及照片曝光算法沿用现有调用流程。
 
 ### 方式 ③：纯检索模式（无需 API）
 
@@ -207,8 +223,8 @@ python photo_cli.py edit "G:\photo\test.jpg" --exposure-ev 0.3 --contrast 0.95 -
 - **阶段切换**：意图解析分别识别“展示已有照片”“换目标但未指定对象”“准备拍摄”。后一种会主动结束等待照片，回到拍摄策划；不会因之前聊过发图，就继续要求 `/scene`。具体曝光参数与修图追问仍走原业务流程。在线测试包含携带真实会话状态的多轮重放，不仅测试孤立单句；其中策划正文使用固定测试响应，验证的是意图与调用路径。
 - **对话状态**：自然语言先由 `dialogue_intent.py` 解析展示照片、取消展示、暂停、上传帮助与目标变化；不依赖“宿舍/海边”等题材关键词。新目标清除旧照片及参数，同一项目补充条件则保留。展示意图只提示 `/scene`，取消不追加建议。模型意图响应经过字段校验；失败时不执行编辑、保留状态并提示重试。每轮自然语言会多一次短文本 API 请求，显式命令不依赖这次解析。
 - **回归测试**：`python -m unittest discover -s tests` 离线验证业务和状态机；`python -m tests.live_intent_smoke` 用当前配置的 API 实测语义理解（会产生少量文本调用费用，不上传照片）。
-- **生成模型**：文本对话默认 DeepSeek `deepseek-chat`，图片观察默认 `deepseek-flash`；也可配置 Ollama。
-- **向量化（Embedding）**：`models/` 中的本地 ONNX 向量模型与 tokenizer。
+- **生成模型**：文本对话与图片观察默认 DeepSeek `deepseek-flash`；也可配置 Ollama。
+- **向量化（Embedding）**：官方 `BAAI/bge-small-zh-v1.5` 权重导出的本地 ONNX，经 CPU 推理、CLS 池化、L2 归一化；每批最多 16 条、每条最多 512 token。首次运行 `python setup_bge.py` 下载并导出，运行时不联网加载。
 - **向量库**：Chroma，每个子 Agent 一个独立 collection。
 - **检索流程**：独立检索模式或显式启用资料时，问题向量化 → 检索专属知识库 top-k → 注入 prompt；普通对话和图片阶段默认不检索，避免无关资料干扰。Z30 机身事实已写入 `knowledge_base/exposure_control/尼康Z30曝光速查.md`，曝光数值由程序计算，不靠检索结果猜测。
 

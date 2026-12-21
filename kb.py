@@ -1,13 +1,13 @@
 """知识库层：向量化 + 入库 + 检索。
 
 每个子 Agent 使用独立的 Chroma collection，实现物理隔离。
-向量化使用轻量 ONNX embedding（light_embed），避免 torch/transformers 的启动开销。
-chromadb 也采用懒加载，进一步缩短启动时间。
+向量化使用本地 BGE 中文模型；模型与 chromadb 均在检索/入库时懒加载。
 """
 import hashlib
 
-from config import KB_PATH, MAX_DISTANCE, TOP_K
-from light_embed import encode
+from config import (KB_PATH, MAX_DISTANCE, TOP_K, EMBED_MODEL_NAME,
+                    EMBED_MODEL_REVISION, EMBED_QUERY_PREFIX, EMBED_MAX_LENGTH)
+from light_embed import encode, encode_queries
 
 _client = None
 
@@ -23,7 +23,15 @@ def _get_client():
 
 def get_collection(agent_id: str):
     """每个子 Agent 一个独立 collection，物理隔离。"""
-    return _get_client().get_or_create_collection(agent_id)
+    metadata = {"embedding_model": EMBED_MODEL_NAME,
+                "embedding_revision": EMBED_MODEL_REVISION,
+                "embedding_recipe": f"cls-l2-{EMBED_MAX_LENGTH}-{EMBED_QUERY_PREFIX}",
+                "hnsw:space": "l2"}
+    collection = _get_client().get_or_create_collection(agent_id, metadata=metadata)
+    if any((collection.metadata or {}).get(key) != value
+           for key, value in metadata.items()):
+        raise ValueError("向量库模型或编码配置不匹配；请使用新的 KB_PATH 并重新入库。")
+    return collection
 
 
 def add_docs(agent_id: str, docs: list[str], sources: list[str] | None = None):
@@ -56,7 +64,7 @@ def retrieve(agent_id: str, query: str, top_k: int = TOP_K):
     collection = get_collection(agent_id)
     if not collection.count():
         return [], []
-    q_embed = encode([query]).tolist()
+    q_embed = encode_queries([query]).tolist()
     result = collection.query(query_embeddings=q_embed,
                               n_results=min(top_k, collection.count()))
     matches = [
